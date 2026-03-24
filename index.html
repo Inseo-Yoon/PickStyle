@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PickStyle</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">PickStyle</div>
+    <div class="icons">
+        <button class="icon-btn" id="searchBtn">🔍</button>
+        <button class="icon-btn" id="notifyBtn">🔔</button>
+    </div>
+</header>
+
+<main>
+    <!-- 인플루언서 바 -->
+    <section class="influencer-nav" id="influencerNav">
+        <div class="skeleton-profile" *ngIf="loading"></div>
+    </section>
+
+    <!-- 카테고리 필터 -->
+    <section class="category-bar" id="categoryBar">
+        <button class="cat-btn active" data-cat="all">전체</button>
+        <button class="cat-btn" data-cat="top">상의</button>
+        <button class="cat-btn" data-cat="bottom">하의</button>
+        <button class="cat-btn" data-cat="outer">아우터</button>
+        <button class="cat-btn" data-cat="acc">액세서리</button>
+    </section>
+
+    <!-- 피드 그리드 -->
+    <section class="feed-grid" id="feedGrid"></section>
+</main>
+
+<!-- 모달 -->
+<div id="styleModal" class="modal-overlay">
+    <div class="modal-window">
+        <button class="close-btn" onclick="closeModal()">×</button>
+        <div class="modal-body">
+            <!-- 왼쪽: 원본 이미지 -->
+            <div class="selected-view">
+                <img id="modalImg" src="" alt="Selected Look">
+                <div class="tag-area" id="tagArea"></div>
+            </div>
+            <!-- 오른쪽: 추천 리스트 -->
+            <div class="recommend-view">
+                <div class="recommend-header">
+                    <h3>유사한 아이템 추천</h3>
+                    <!-- 가격대 필터 -->
+                    <div class="price-filter" id="priceFilter">
+                        <button class="price-btn active" data-range="all">전체</button>
+                        <button class="price-btn" data-range="low">~3만원</button>
+                        <button class="price-btn" data-range="mid">3~7만원</button>
+                        <button class="price-btn" data-range="high">7만원~</button>
+                    </div>
+                    <!-- 쇼핑몰 필터 -->
+                    <div class="shop-filter" id="shopFilter">
+                        <button class="shop-btn active" data-shop="all">전체</button>
+                        <button class="shop-btn" data-shop="musinsa">무신사</button>
+                        <button class="shop-btn" data-shop="ably">에이블리</button>
+                        <button class="shop-btn" data-shop="zigzag">지그재그</button>
+                    </div>
+                </div>
+                <div id="recommendList" class="product-scroll"></div>
+                <button class="action-btn" id="viewAllBtn">전체 코디 정보 보기</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 찜 목록 모달 -->
+<div id="wishlistModal" class="modal-overlay">
+    <div class="modal-window wishlist-modal">
+        <button class="close-btn" onclick="closeWishlistModal()">×</button>
+        <h2 style="padding:20px 20px 10px;">찜한 아이템</h2>
+        <div id="wishlistContent" class="product-scroll" style="padding:0 20px;"></div>
+    </div>
+</div>
+
+<!-- 하단 탭바 -->
+<nav class="tab-bar">
+    <div class="tab-item active" onclick="goHome()">🏠<span>홈</span></div>
+    <div class="tab-item">👗<span>스타일</span></div>
+    <div class="tab-item" onclick="openWishlistModal()">❤️<span>찜</span></div>
+    <div class="tab-item">👤<span>마이</span></div>
+</nav>
+
+<script src="script.js"></script>
+</body>
+</html>

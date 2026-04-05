@@ -8,6 +8,7 @@ __pycache__/
 # 업로드 이미지 / 모델
 backend/uploaded_images/
 backend/models/*.pt
+backend/*.pt
 
 # DB
 *.sqlite3
